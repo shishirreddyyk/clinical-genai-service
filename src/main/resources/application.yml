@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: clinical-genai-service
+
+# Default profile uses the offline stub client (no API key required).
+# Activate the real provider with: --spring.profiles.active=anthropic
+genai:
+  api-key: ${ANTHROPIC_API_KEY:}
+  model: ${GENAI_MODEL:claude-sonnet-4-6}
+  timeout-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
